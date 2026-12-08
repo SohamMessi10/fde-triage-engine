@@ -54,3 +54,22 @@ def fetch_ledger_entry(raw_args: dict, deps: ToolDependencies) -> LedgerEntryOut
             f"Invoice {parsed.invoice_id} not found for tenant {parsed.tenant_id}"
         )
     return entry
+
+
+def _fingerprint_payload(payload: AdjustmentDraftInput) -> str:
+    canonical = payload.model_dump_json(exclude={"idempotency_key"})
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def check_idempotency(
+    payload: AdjustmentDraftInput, deps: ToolDependencies
+) -> AdjustmentDraftOutput | None:
+    existing = deps.idempotency_store.get(payload.idempotency_key)
+    if existing is None:
+        return None
+    fingerprint = _fingerprint_payload(payload)
+    if existing.payload_fingerprint != fingerprint:
+        raise IdempotencyConflictError(
+            f"Idempotency key '{payload.idempotency_key}' already bound to a different payload"
+        )
+    return existing.response.model_copy(update={"replayed_from_cache": True})
