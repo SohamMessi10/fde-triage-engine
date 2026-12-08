@@ -1,0 +1,9 @@
+{
+  "idempotency_key": "idem-bad-extra-004",
+  "tenant_id": "ten_acme_01",
+  "invoice_id": "INV-2026-1001",
+  "adjustment_amount": "30.00",
+  "currency": "USD",
+  "reason": "Hallucinated override_approval flag injected by LLM",
+  "override_approval": true
+}
