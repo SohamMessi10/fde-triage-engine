@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-016",
+    "sender": "mgr@acme.com",
+    "subject": "Billing portal login issue",
+    "body": "I need permission to view our monthly invoices in the portal."
+  },
+  {
+    "ticket_id": "FIX-017",
+    "sender": "user@acme.com",
+    "subject": "Quick question",
+    "body": "This request is ambiguous and needs a quick look."
+  },
+  {
+    "ticket_id": "FIX-018",
+    "sender": "ops@acme.com",
+    "subject": "Follow up",
+    "body": "Ambiguous follow up from yesterday's call."
+  }
+]
