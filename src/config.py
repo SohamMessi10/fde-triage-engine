@@ -112,11 +112,19 @@ class StructuredLLMClient:
 
         if name == "BillingExtraction":
             inv_match = re.search(r"INV-\d{4}-\d{4}", prompt, re.IGNORECASE)
-            amt_match = re.search(r"\$?\s*(\d+(?:\.\d{1,2})?)", prompt)
+            cleaned = re.sub(r"INV-\d{4}-\d{4}", "", prompt, flags=re.IGNORECASE)
+            amt_match = re.search(
+                r"(?:\$\s*([\d,]+(?:\.\d{1,2})?)|([\d,]+(?:\.\d{1,2})?)\s*(?:USD|EUR|GBP))",
+                cleaned,
+                re.IGNORECASE,
+            )
+            raw_amt = None
+            if amt_match:
+                raw_amt = (amt_match.group(1) or amt_match.group(2)).replace(",", "")
             disc = "duplicate" if "duplicate" in lower or "twice" in lower else "overcharge"
             return {
                 "invoice_id": inv_match.group(0).upper() if inv_match else None,
-                "disputed_amount": float(amt_match.group(1)) if amt_match else None,
+                "disputed_amount": float(raw_amt) if raw_amt else None,
                 "currency": "EUR" if "eur" in lower else "USD",
                 "discrepancy_type": disc,
             }, approx_tokens
