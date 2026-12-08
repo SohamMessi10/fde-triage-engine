@@ -61,3 +61,11 @@ async def test_pipeline_isolates_partial_worker_failure(monkeypatch: pytest.Monk
     assert result.extraction is not None
     assert result.policy_clauses == []
     assert result.worker_errors == ["policy_extractor: policy lookup timed out"]
+
+
+def test_raw_ticket_rejects_empty_or_whitespace_fields() -> None:
+    with pytest.raises(ValidationError):
+        RawTicket(ticket_id="T-303", sender="a@b.com", subject="   ", body="Valid body")
+
+    with pytest.raises(ValidationError):
+        RawTicket(ticket_id="T-304", sender="a@b.com", subject="Valid subject", body="\n\t  ")
