@@ -1,0 +1,26 @@
+[
+  {
+    "idempotency_key": "idem-valid-2001",
+    "tenant_id": "ten_acme_01",
+    "invoice_id": "INV-2026-1001",
+    "adjustment_amount": "45.00",
+    "currency": "USD",
+    "reason": "Contracted volume discount credit"
+  },
+  {
+    "idempotency_key": "idem-valid-2002",
+    "tenant_id": "ten_acme_01",
+    "invoice_id": "INV-2026-1002",
+    "adjustment_amount": "199.00",
+    "currency": "USD",
+    "reason": "Full duplicate charge reversal"
+  },
+  {
+    "idempotency_key": "idem-valid-2003",
+    "tenant_id": "ten_globex_02",
+    "invoice_id": "INV-2026-2001",
+    "adjustment_amount": "85.00",
+    "currency": "EUR",
+    "reason": "Pro-rated seat downgrade adjustment"
+  }
+]
