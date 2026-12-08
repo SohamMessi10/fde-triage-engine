@@ -7,6 +7,7 @@ import pytest
 from src.dependencies import ToolDependencies
 from src.schemas import CurrencyCode, LedgerEntryOutput
 from src.tools import (
+    IdempotencyConflictError,
     InMemoryLedgerStore,
     LedgerNotFoundError,
     draft_adjustment,
@@ -77,4 +78,32 @@ def test_duplicate_idempotency_key_returns_cached_without_double_write() -> None
     assert first.adjustment_id == second.adjustment_id
     assert first.replayed_from_cache is False
     assert second.replayed_from_cache is True
+    assert len(store.adjustments) == 1
+
+
+def test_conflicting_payload_with_reused_idempotency_key_raises_conflict() -> None:
+    deps, store = _seeded_deps()
+    draft_adjustment(
+        {
+            "idempotency_key": "idem-key-1003",
+            "tenant_id": "ten_acme_01",
+            "invoice_id": "INV-2026-1001",
+            "adjustment_amount": "50.00",
+            "currency": "USD",
+            "reason": "Initial adjustment amount",
+        },
+        deps,
+    )
+    with pytest.raises(IdempotencyConflictError):
+        draft_adjustment(
+            {
+                "idempotency_key": "idem-key-1003",
+                "tenant_id": "ten_acme_01",
+                "invoice_id": "INV-2026-1001",
+                "adjustment_amount": "90.00",
+                "currency": "USD",
+                "reason": "Mutated amount under same key",
+            },
+            deps,
+        )
     assert len(store.adjustments) == 1
