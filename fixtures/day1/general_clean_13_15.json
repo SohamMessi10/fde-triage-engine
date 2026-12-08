@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-013",
+    "sender": "ops@harbor.io",
+    "subject": "Standard SLA response windows",
+    "body": "Can you confirm your standard support hours and holiday coverage?"
+  },
+  {
+    "ticket_id": "FIX-014",
+    "sender": "compliance@zenith.com",
+    "subject": "SOC2 Type II report location",
+    "body": "Where can our security team download your latest compliance attestation?"
+  },
+  {
+    "ticket_id": "FIX-015",
+    "sender": "admin@lumen.dev",
+    "subject": "Account audit log retention",
+    "body": "How many days of account activity logs are retained by default?"
+  }
+]
