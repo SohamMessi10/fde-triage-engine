@@ -1,0 +1,7 @@
+{
+  "ticket_batch_size": 10,
+  "sequential_wall_ms": 1.047,
+  "parallel_wall_ms": 0.941,
+  "wall_time_ratio": 1.11,
+  "token_parity": true
+}
