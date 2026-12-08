@@ -20,3 +20,16 @@ def test_reject_zero_or_negative_adjustment_amount(bad_amount: Decimal) -> None:
             reason="Invalid zero or negative adjustment",
         )
     assert "adjustment_amount" in str(exc_info.value)
+
+
+def test_reject_adjustment_amount_above_ceiling() -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        AdjustmentDraftInput(
+            idempotency_key="idem-key-0002",
+            tenant_id="ten_acme_01",
+            invoice_id="INV-2026-1001",
+            adjustment_amount=Decimal("50000.01"),
+            currency="USD",
+            reason="Exceeds maximum single-call adjustment ceiling",
+        )
+    assert "adjustment_amount" in str(exc_info.value)
