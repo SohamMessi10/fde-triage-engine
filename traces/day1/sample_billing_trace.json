@@ -1,0 +1,22 @@
+{
+  "ticket_id": "FIX-001",
+  "routing": {
+    "category": "billing_discrepancy",
+    "confidence": 1.0,
+    "route_source": "deterministic",
+    "rationale": "Matched explicit invoice identifier INV-2026-1001"
+  },
+  "extraction": {
+    "invoice_id": "INV-2026-1001",
+    "disputed_amount": 450.0,
+    "currency": "USD",
+    "discrepancy_type": "overcharge"
+  },
+  "policy_clauses": [
+    "POL-FIN-01: Adjustments over $100 require supervisor approval"
+  ],
+  "urgency_score": 4,
+  "worker_errors": [],
+  "latency_ms": 0.289,
+  "total_tokens": 40
+}
