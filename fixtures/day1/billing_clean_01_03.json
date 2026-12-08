@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-001",
+    "sender": "ap@northstar.io",
+    "subject": "Overcharge on INV-2026-1001",
+    "body": "We were billed $450.00 USD instead of our contracted $350.00 USD tier."
+  },
+  {
+    "ticket_id": "FIX-002",
+    "sender": "finance@bluepeak.com",
+    "subject": "Duplicate charge INV-2026-1002",
+    "body": "Card ending 4421 was charged 199.00 USD twice on Monday."
+  },
+  {
+    "ticket_id": "FIX-003",
+    "sender": "billing@vanguard.co",
+    "subject": "Missing credit on INV-2026-1003",
+    "body": "Please apply the 75.00 EUR promotional credit to this invoice."
+  }
+]
