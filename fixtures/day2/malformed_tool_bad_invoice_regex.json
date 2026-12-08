@@ -1,0 +1,8 @@
+{
+  "idempotency_key": "idem-bad-inv-002",
+  "tenant_id": "ten_acme_01",
+  "invoice_id": "invoice_2026_1001",
+  "adjustment_amount": "45.00",
+  "currency": "USD",
+  "reason": "Lowercase underscore invoice ID violates INV-YYYY-NNNN contract"
+}
