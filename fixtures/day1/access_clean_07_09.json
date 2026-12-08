@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-007",
+    "sender": "maya.lin@acme.com",
+    "subject": "Okta SSO group assignment",
+    "body": "Please add me to the analytics-readers SSO group for staging."
+  },
+  {
+    "ticket_id": "FIX-008",
+    "sender": "devon@acme.com",
+    "subject": "Read access to staging warehouse",
+    "body": "Requesting read permission on staging warehouse_db for Q4 cohort query."
+  },
+  {
+    "ticket_id": "FIX-009",
+    "sender": "priya@acme.com",
+    "subject": "IAM role review",
+    "body": "Need read role assigned via IAM for internal_portal reporting."
+  }
+]
