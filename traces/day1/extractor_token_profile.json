@@ -1,0 +1,8 @@
+{
+  "node": "parallel_extractors",
+  "tickets_evaluated": 30,
+  "total_pipeline_tokens": 1748,
+  "router_tokens": 588,
+  "extractor_tokens": 1160,
+  "avg_extractor_tokens_per_ticket": 38.67
+}
