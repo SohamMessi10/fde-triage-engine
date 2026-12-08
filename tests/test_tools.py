@@ -59,3 +59,22 @@ def test_draft_adjustment_persists_new_adjustment_on_first_call() -> None:
     assert result.status == "drafted"
     assert result.replayed_from_cache is False
     assert len(store.adjustments) == 1
+
+
+def test_duplicate_idempotency_key_returns_cached_without_double_write() -> None:
+    deps, store = _seeded_deps()
+    payload = {
+        "idempotency_key": "idem-key-1002",
+        "tenant_id": "ten_acme_01",
+        "invoice_id": "INV-2026-1001",
+        "adjustment_amount": "50.00",
+        "currency": "USD",
+        "reason": "Duplicate seat charge",
+    }
+    first = draft_adjustment(payload, deps)
+    second = draft_adjustment(payload, deps)
+
+    assert first.adjustment_id == second.adjustment_id
+    assert first.replayed_from_cache is False
+    assert second.replayed_from_cache is True
+    assert len(store.adjustments) == 1
