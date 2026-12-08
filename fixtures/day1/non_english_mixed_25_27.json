@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-025",
+    "sender": "pagos@soluciones.es",
+    "subject": "Factura duplicada INV-2026-4025",
+    "body": "Hola, tenemos un duplicate charge de $310.00 USD en nuestra cuenta."
+  },
+  {
+    "ticket_id": "FIX-026",
+    "sender": "infra@paris-cloud.fr",
+    "subject": "Demande RBAC prod-db",
+    "body": "Bonjour, besoin d'un accès read sur prod warehouse_db pour diagnostic."
+  },
+  {
+    "ticket_id": "FIX-027",
+    "sender": "info@nordic.se",
+    "subject": "Fråga om supporttider",
+    "body": "What are your standard holiday support hours for European accounts?"
+  }
+]
