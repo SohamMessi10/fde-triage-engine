@@ -1,0 +1,8 @@
+{
+  "node": "router",
+  "tickets_evaluated": 30,
+  "deterministic_zero_token_routes": 16,
+  "llm_routed_tickets": 14,
+  "total_router_tokens": 588,
+  "avg_tokens_per_ticket": 19.6
+}
