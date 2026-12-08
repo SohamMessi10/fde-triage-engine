@@ -6,24 +6,31 @@ import pytest
 
 from src.dependencies import ToolDependencies
 from src.schemas import CurrencyCode, LedgerEntryOutput
-from src.tools import InMemoryLedgerStore, LedgerNotFoundError, fetch_ledger_entry
+from src.tools import (
+    InMemoryLedgerStore,
+    LedgerNotFoundError,
+    draft_adjustment,
+    fetch_ledger_entry,
+)
 
 
-def _seeded_deps() -> ToolDependencies:
-    entries = [
-        LedgerEntryOutput(
-            tenant_id="ten_acme_01",
-            invoice_id="INV-2026-1001",
-            billed_amount=Decimal("450.00"),
-            currency=CurrencyCode.USD,
-            status="open",
-        )
-    ]
-    return ToolDependencies(ledger_store=InMemoryLedgerStore(entries))
+def _seeded_deps() -> tuple[ToolDependencies, InMemoryLedgerStore]:
+    store = InMemoryLedgerStore(
+        [
+            LedgerEntryOutput(
+                tenant_id="ten_acme_01",
+                invoice_id="INV-2026-1001",
+                billed_amount=Decimal("450.00"),
+                currency=CurrencyCode.USD,
+                status="open",
+            )
+        ]
+    )
+    return ToolDependencies(ledger_store=store), store
 
 
 def test_fetch_ledger_entry_returns_matching_record() -> None:
-    deps = _seeded_deps()
+    deps, _ = _seeded_deps()
     entry = fetch_ledger_entry({"tenant_id": "ten_acme_01", "invoice_id": "INV-2026-1001"}, deps)
     assert entry.invoice_id == "INV-2026-1001"
     assert entry.billed_amount == Decimal("450.00")
@@ -31,6 +38,24 @@ def test_fetch_ledger_entry_returns_matching_record() -> None:
 
 
 def test_fetch_ledger_entry_raises_not_found_for_unknown_invoice() -> None:
-    deps = _seeded_deps()
+    deps, _ = _seeded_deps()
     with pytest.raises(LedgerNotFoundError):
         fetch_ledger_entry({"tenant_id": "ten_acme_01", "invoice_id": "INV-2026-9999"}, deps)
+
+
+def test_draft_adjustment_persists_new_adjustment_on_first_call() -> None:
+    deps, store = _seeded_deps()
+    result = draft_adjustment(
+        {
+            "idempotency_key": "idem-key-1001",
+            "tenant_id": "ten_acme_01",
+            "invoice_id": "INV-2026-1001",
+            "adjustment_amount": "75.00",
+            "currency": "USD",
+            "reason": "Contracted tier discount credit",
+        },
+        deps,
+    )
+    assert result.status == "drafted"
+    assert result.replayed_from_cache is False
+    assert len(store.adjustments) == 1
