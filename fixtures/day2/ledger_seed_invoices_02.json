@@ -1,0 +1,23 @@
+[
+  {
+    "tenant_id": "ten_acme_01",
+    "invoice_id": "INV-2026-1003",
+    "billed_amount": "88.00",
+    "currency": "USD",
+    "status": "settled"
+  },
+  {
+    "tenant_id": "ten_globex_02",
+    "invoice_id": "INV-2026-2002",
+    "billed_amount": "640.50",
+    "currency": "GBP",
+    "status": "open"
+  },
+  {
+    "tenant_id": "ten_initech_03",
+    "invoice_id": "INV-2026-3001",
+    "billed_amount": "3100.00",
+    "currency": "USD",
+    "status": "disputed"
+  }
+]
