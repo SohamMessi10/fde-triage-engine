@@ -1,0 +1,34 @@
+from __future__ import annotations
+
+import pytest
+from src.config import Settings, StructuredLLMClient
+from src.extractors import extract_access, extract_billing, extract_general, score_urgency
+from src.models import RawTicket
+
+
+def _mock_client() -> StructuredLLMClient:
+    return StructuredLLMClient(
+        Settings(
+            api_key=None,
+            base_url="https://api.openai.com/v1",
+            model_name="gpt-4o-mini",
+            confidence_threshold=0.75,
+            timeout_seconds=5.0,
+            mock_mode=True,
+        )
+    )
+
+
+@pytest.mark.asyncio
+async def test_extract_billing_parses_invoice_amount_and_currency() -> None:
+    ticket = RawTicket(
+        ticket_id="T-201",
+        sender="billing@acme.com",
+        subject="INV-2026-8812 overbilled",
+        body="Charged 320.50 EUR twice on our monthly statement.",
+    )
+    extracted = await extract_billing(ticket, _mock_client())
+    assert extracted.invoice_id == "INV-2026-8812"
+    assert extracted.disputed_amount == 320.50
+    assert extracted.currency == "EUR"
+    assert extracted.discrepancy_type == "duplicate"
