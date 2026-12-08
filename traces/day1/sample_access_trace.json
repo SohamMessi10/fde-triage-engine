@@ -1,0 +1,21 @@
+{
+  "ticket_id": "FIX-010",
+  "routing": {
+    "category": "access_request",
+    "confidence": 1.0,
+    "route_source": "deterministic",
+    "rationale": "Matched explicit access keyword 'prod-db'"
+  },
+  "extraction": {
+    "target_system": "warehouse_db",
+    "requested_role": "write",
+    "environment": "prod"
+  },
+  "policy_clauses": [
+    "POL-SEC-04: Production access requires least-privilege review"
+  ],
+  "urgency_score": 5,
+  "worker_errors": [],
+  "latency_ms": 0.136,
+  "total_tokens": 40
+}
