@@ -46,3 +46,18 @@ async def test_extract_access_parses_system_and_role() -> None:
     assert extracted.target_system == "warehouse_db"
     assert extracted.requested_role == "admin"
     assert extracted.environment == "prod"
+
+
+@pytest.mark.asyncio
+async def test_extract_general_and_urgency_scoring() -> None:
+    ticket = RawTicket(
+        ticket_id="T-203",
+        sender="ops@acme.com",
+        subject="Account export policy",
+        body="How do we export account audit logs?",
+    )
+    extracted = await extract_general(ticket, _mock_client())
+    urgency = await score_urgency(ticket)
+    assert extracted.topic == "policy_and_operations"
+    assert extracted.requires_account_lookup is True
+    assert urgency == 2
