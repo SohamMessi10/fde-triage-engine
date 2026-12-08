@@ -44,3 +44,13 @@ class InMemoryLedgerStore:
 
     def save_adjustment(self, record: AdjustmentDraftOutput) -> None:
         self.adjustments.append(record)
+
+
+def fetch_ledger_entry(raw_args: dict, deps: ToolDependencies) -> LedgerEntryOutput:
+    parsed = LedgerLookupInput.model_validate(raw_args)
+    entry = deps.ledger_store.get_entry(parsed.tenant_id, parsed.invoice_id)
+    if entry is None:
+        raise LedgerNotFoundError(
+            f"Invoice {parsed.invoice_id} not found for tenant {parsed.tenant_id}"
+        )
+    return entry
