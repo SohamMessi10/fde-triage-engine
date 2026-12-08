@@ -1,0 +1,15 @@
+{
+  "corpus_size": 30,
+  "total_wall_ms": 2.81,
+  "p50_ticket_ms": 2.306,
+  "p95_ticket_ms": 2.444,
+  "routing_accuracy_pct": 96.67,
+  "mismatches": [
+    {
+      "ticket_id": "FIX-016",
+      "expected": "access_request",
+      "actual": "billing_discrepancy"
+    }
+  ],
+  "total_tokens": 1748
+}
