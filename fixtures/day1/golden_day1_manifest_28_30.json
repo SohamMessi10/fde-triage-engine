@@ -1,0 +1,54 @@
+{
+  "tickets": [
+    {
+      "ticket_id": "FIX-028",
+      "sender": "ap@apex.com",
+      "subject": "INV-2026-5028 line-item refund",
+      "body": "Overcharge of $88.00 USD on addon seats."
+    },
+    {
+      "ticket_id": "FIX-029",
+      "sender": "sre@apex.com",
+      "subject": "Okta role sync",
+      "body": "Need write access to staging internal_portal."
+    },
+    {
+      "ticket_id": "FIX-030",
+      "sender": "ops@apex.com",
+      "subject": "Webhook retry policy",
+      "body": "How many times do outbound webhooks retry on HTTP 500?"
+    }
+  ],
+  "expected_categories": {
+    "FIX-001": "billing_discrepancy",
+    "FIX-002": "billing_discrepancy",
+    "FIX-003": "billing_discrepancy",
+    "FIX-004": "billing_discrepancy",
+    "FIX-005": "billing_discrepancy",
+    "FIX-006": "billing_discrepancy",
+    "FIX-007": "access_request",
+    "FIX-008": "access_request",
+    "FIX-009": "access_request",
+    "FIX-010": "access_request",
+    "FIX-011": "access_request",
+    "FIX-012": "access_request",
+    "FIX-013": "general_inquiry",
+    "FIX-014": "general_inquiry",
+    "FIX-015": "general_inquiry",
+    "FIX-016": "access_request",
+    "FIX-017": "manual_triage",
+    "FIX-018": "manual_triage",
+    "FIX-019": "billing_discrepancy",
+    "FIX-020": "access_request",
+    "FIX-021": "billing_discrepancy",
+    "FIX-022": "billing_discrepancy",
+    "FIX-023": "access_request",
+    "FIX-024": "general_inquiry",
+    "FIX-025": "billing_discrepancy",
+    "FIX-026": "access_request",
+    "FIX-027": "general_inquiry",
+    "FIX-028": "billing_discrepancy",
+    "FIX-029": "access_request",
+    "FIX-030": "general_inquiry"
+  }
+}
