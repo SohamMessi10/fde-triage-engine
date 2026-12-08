@@ -32,3 +32,17 @@ async def test_extract_billing_parses_invoice_amount_and_currency() -> None:
     assert extracted.disputed_amount == 320.50
     assert extracted.currency == "EUR"
     assert extracted.discrepancy_type == "duplicate"
+
+
+@pytest.mark.asyncio
+async def test_extract_access_parses_system_and_role() -> None:
+    ticket = RawTicket(
+        ticket_id="T-202",
+        sender="sre@acme.com",
+        subject="Warehouse DB elevation",
+        body="Need admin role on prod warehouse_db for migration.",
+    )
+    extracted = await extract_access(ticket, _mock_client())
+    assert extracted.target_system == "warehouse_db"
+    assert extracted.requested_role == "admin"
+    assert extracted.environment == "prod"
