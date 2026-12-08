@@ -48,3 +48,24 @@ class AdjustmentDraftInput(BaseModel):
     adjustment_amount: MoneyAmount
     currency: CurrencyCode
     reason: str = Field(..., min_length=5, max_length=256)
+
+
+class AdjustmentDraftOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    adjustment_id: str
+    idempotency_key: IdempotencyKey
+    tenant_id: TenantId
+    invoice_id: InvoiceId
+    adjustment_amount: MoneyAmount
+    currency: CurrencyCode
+    status: Literal["drafted", "pending_approval"]
+    replayed_from_cache: bool = False
+
+
+class IdempotencyRecord(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    idempotency_key: IdempotencyKey
+    payload_fingerprint: str
+    response: AdjustmentDraftOutput
