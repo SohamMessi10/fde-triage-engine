@@ -26,3 +26,50 @@ class RawTicket(BaseModel):
         if not value or not value.strip():
             raise ValueError("Field must contain non-whitespace characters")
         return value
+
+
+class RoutingDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    category: TicketCategory
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    route_source: Literal["deterministic", "llm", "fallback"]
+    rationale: str = Field(..., min_length=3, max_length=512)
+
+
+class BillingExtraction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    invoice_id: str | None = None
+    disputed_amount: float | None = Field(default=None, ge=0.0)
+    currency: str = Field(default="USD", min_length=3, max_length=3)
+    discrepancy_type: Literal["overcharge", "duplicate", "missing_credit", "unknown"] = "unknown"
+
+
+class AccessExtraction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    target_system: str = Field(..., min_length=1)
+    requested_role: Literal["read", "write", "admin", "unknown"] = "unknown"
+    environment: Literal["prod", "staging", "dev", "unknown"] = "unknown"
+
+
+class GeneralExtraction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    topic: str = Field(..., min_length=1)
+    summary: str = Field(..., min_length=3, max_length=512)
+    requires_account_lookup: bool = False
+
+
+class TriageResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ticket_id: str
+    routing: RoutingDecision
+    extraction: BillingExtraction | AccessExtraction | GeneralExtraction | None = None
+    policy_clauses: list[str] = Field(default_factory=list)
+    urgency_score: int = Field(..., ge=1, le=5)
+    worker_errors: list[str] = Field(default_factory=list)
+    latency_ms: float = Field(..., ge=0.0)
+    total_tokens: int = Field(default=0, ge=0)
