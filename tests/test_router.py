@@ -100,3 +100,17 @@ async def test_classify_ticket_llm_general() -> None:
     decision = await classify_ticket(ticket, _mock_client())
     assert decision.category == TicketCategory.GENERAL_INQUIRY
     assert decision.route_source == "llm"
+
+
+@pytest.mark.asyncio
+async def test_classify_ticket_low_confidence_fallback() -> None:
+    ticket = RawTicket(
+        ticket_id="T-106",
+        sender="user@acme.com",
+        subject="Help",
+        body="This request is ambiguous and lacks context.",
+    )
+    decision = await classify_ticket(ticket, _mock_client())
+    assert decision.category == TicketCategory.MANUAL_TRIAGE
+    assert decision.route_source == "fallback"
+    assert decision.confidence < 0.75
