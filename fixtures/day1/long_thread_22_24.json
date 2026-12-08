@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-022",
+    "sender": "vp.fin@enterprise.com",
+    "subject": "RE: Q3 True-Up & INV-2026-3022",
+    "body": "Team, see thread below. On Oct 12 we agreed to cap seats at 120, yet INV-2026-3022 billed 145 seats ($1,250.00 overcharge). Please issue an adjustment."
+  },
+  {
+    "ticket_id": "FIX-023",
+    "sender": "secops@enterprise.com",
+    "subject": "RE: Audit contractor database onboarding",
+    "body": "Per ticket #4410, external auditor starts Monday. Grant read access to staging warehouse_db with 14-day expiration."
+  },
+  {
+    "ticket_id": "FIX-024",
+    "sender": "legal@enterprise.com",
+    "subject": "RE: Data residency & DPA addendum",
+    "body": "Following up on last week's call: please confirm US-East data residency terms in our standard enterprise agreement."
+  }
+]
