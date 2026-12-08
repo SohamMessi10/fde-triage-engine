@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-019",
+    "sender": "billing@eurocorp.de",
+    "subject": "  INV-2026-2019 — Rückerstattung  ",
+    "body": "\n\tOvercharge of 145.50 EUR on last cycle.\n\n"
+  },
+  {
+    "ticket_id": "FIX-020",
+    "sender": "sre@tokyo-ops.jp",
+    "subject": "SSO / Okta 権限リクエスト",
+    "body": "Need read role on staging environment for regional audit."
+  },
+  {
+    "ticket_id": "FIX-021",
+    "sender": "support@relay.io",
+    "subject": "Re: Re: [EXT] Invoice query",
+    "body": "   Customer flagged a $42.00 charge discrepancy on Friday.   "
+  }
+]
