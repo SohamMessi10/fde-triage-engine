@@ -69,3 +69,23 @@ def test_raw_ticket_rejects_empty_or_whitespace_fields() -> None:
 
     with pytest.raises(ValidationError):
         RawTicket(ticket_id="T-304", sender="a@b.com", subject="Valid subject", body="\n\t  ")
+
+
+def test_cli_smoke_test_exits_zero() -> None:
+    payload = json.dumps(
+        {
+            "ticket_id": "T-305",
+            "sender": "fin@acme.com",
+            "subject": "INV-2026-0500",
+            "body": "Overcharge of $125.00 USD",
+        }
+    )
+    proc = subprocess.run(
+        [sys.executable, "-m", "src.cli", "--ticket", payload],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0
+    parsed = json.loads(proc.stdout)
+    assert parsed["routing"]["category"] == "billing_discrepancy"
