@@ -47,3 +47,17 @@ def test_reject_malformed_invoice_id_regex(bad_invoice: str) -> None:
             reason="Malformed invoice identifier check",
         )
     assert "invoice_id" in str(exc_info.value)
+
+
+@pytest.mark.parametrize("bad_currency", ["JPY", "CAD", "usd", "DOLLAR"])
+def test_reject_unsupported_currency_code(bad_currency: str) -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        AdjustmentDraftInput(
+            idempotency_key="idem-key-0004",
+            tenant_id="ten_acme_01",
+            invoice_id="INV-2026-1001",
+            adjustment_amount=Decimal("25.00"),
+            currency=bad_currency,  # type: ignore[arg-type]
+            reason="Unsupported currency code check",
+        )
+    assert "currency" in str(exc_info.value)
