@@ -28,3 +28,37 @@ def deterministic_prefilter(ticket: RawTicket) -> RoutingDecision | None:
         )
 
     return None
+
+
+ROUTER_SYSTEM_PROMPT = (
+    "Classify the incoming operational support ticket into billing_discrepancy, "
+    "access_request, or general_inquiry. Return strict JSON matching RoutingDecision."
+)
+
+
+async def classify_ticket(
+    ticket: RawTicket,
+    client: StructuredLLMClient,
+    confidence_threshold: float | None = None,
+) -> RoutingDecision:
+    threshold = (
+        confidence_threshold
+        if confidence_threshold is not None
+        else client.settings.confidence_threshold
+    )
+
+    if deterministic := deterministic_prefilter(ticket):
+        return deterministic
+
+    prompt = f"Subject: {ticket.subject}\nSender: {ticket.sender}\nBody:\n{ticket.body}"
+    decision = await client.complete_structured(ROUTER_SYSTEM_PROMPT, prompt, RoutingDecision)
+
+    if decision.confidence < threshold:
+        return RoutingDecision(
+            category=TicketCategory.MANUAL_TRIAGE,
+            confidence=decision.confidence,
+            route_source="fallback",
+            rationale=f"Confidence {decision.confidence:.2f} below threshold {threshold:.2f}: {decision.rationale}",
+        )
+
+    return decision
