@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-004",
+    "sender": "accounting@meridian.org",
+    "subject": "FW: Statement discrepancy",
+    "body": "Hi team -- ref INV-2026-1044 and INV-2026-1045, total overcharge looks like $612.40."
+  },
+  {
+    "ticket_id": "FIX-005",
+    "sender": "ops@kestrel.ai",
+    "subject": "Refund request for double billing",
+    "body": "No invoice number handy yet, but we got billed twice for $89.99 yesterday."
+  },
+  {
+    "ticket_id": "FIX-006",
+    "sender": "controller@solaris.net",
+    "subject": "Urgent: INV-2026-1099 tax calculation error",
+    "body": "VAT was applied twice on INV-2026-1099 resulting in a 210.00 EUR overcharge."
+  }
+]
