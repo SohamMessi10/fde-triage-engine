@@ -44,3 +44,18 @@ def test_deterministic_prefilter_routes_iam_keyword() -> None:
     assert decision is not None
     assert decision.category == TicketCategory.ACCESS_REQUEST
     assert decision.route_source == "deterministic"
+
+
+@pytest.mark.asyncio
+async def test_classify_ticket_llm_billing() -> None:
+    ticket = RawTicket(
+        ticket_id="T-103",
+        sender="ap@acme.com",
+        subject="Duplicate card charge",
+        body="We were billed twice for $150.00 yesterday.",
+    )
+    assert deterministic_prefilter(ticket) is None
+    decision = await classify_ticket(ticket, _mock_client())
+    assert decision.category == TicketCategory.BILLING_DISCREPANCY
+    assert decision.route_source == "llm"
+    assert decision.confidence >= 0.75
