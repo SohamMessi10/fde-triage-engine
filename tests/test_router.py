@@ -87,3 +87,16 @@ async def test_classify_ticket_llm_access() -> None:
     decision = await classify_ticket(ticket, _mock_client())
     assert decision.category == TicketCategory.ACCESS_REQUEST
     assert decision.route_source == "llm"
+
+
+@pytest.mark.asyncio
+async def test_classify_ticket_llm_general() -> None:
+    ticket = RawTicket(
+        ticket_id="T-105",
+        sender="ops@acme.com",
+        subject="Weekend operating schedule",
+        body="What are your standard support operating hours next month?",
+    )
+    decision = await classify_ticket(ticket, _mock_client())
+    assert decision.category == TicketCategory.GENERAL_INQUIRY
+    assert decision.route_source == "llm"
