@@ -1,0 +1,22 @@
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+from pydantic import ValidationError
+
+from src.schemas import AdjustmentDraftInput
+
+
+@pytest.mark.parametrize("bad_amount", [Decimal("0.00"), Decimal("-0.01"), Decimal("-250.00")])
+def test_reject_zero_or_negative_adjustment_amount(bad_amount: Decimal) -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        AdjustmentDraftInput(
+            idempotency_key="idem-key-0001",
+            tenant_id="ten_acme_01",
+            invoice_id="INV-2026-1001",
+            adjustment_amount=bad_amount,
+            currency="USD",
+            reason="Invalid zero or negative adjustment",
+        )
+    assert "adjustment_amount" in str(exc_info.value)
