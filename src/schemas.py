@@ -37,3 +37,14 @@ class LedgerEntryOutput(BaseModel):
     billed_amount: MoneyAmount
     currency: CurrencyCode
     status: Literal["open", "settled", "disputed"]
+
+
+class AdjustmentDraftInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    idempotency_key: IdempotencyKey
+    tenant_id: TenantId
+    invoice_id: InvoiceId
+    adjustment_amount: MoneyAmount
+    currency: CurrencyCode
+    reason: str = Field(..., min_length=5, max_length=256)
