@@ -28,3 +28,24 @@ async def extract_policy_clauses(ticket: RawTicket) -> list[str]:
     if not clauses:
         clauses.append("POL-GEN-00: Standard 24-hour SLA response")
     return clauses
+
+
+async def extract_access(ticket: RawTicket, client: StructuredLLMClient) -> AccessExtraction:
+    prompt = f"Subject: {ticket.subject}\nBody: {ticket.body}"
+    return await client.complete_structured(ACCESS_PROMPT, prompt, AccessExtraction)
+
+
+async def extract_general(ticket: RawTicket, client: StructuredLLMClient) -> GeneralExtraction:
+    prompt = f"Subject: {ticket.subject}\nBody: {ticket.body}"
+    return await client.complete_structured(GENERAL_PROMPT, prompt, GeneralExtraction)
+
+
+async def score_urgency(ticket: RawTicket) -> int:
+    text = f"{ticket.subject} {ticket.body}".lower()
+    if any(w in text for w in ("outage", "prod", "sev1", "blocked", "urgent")):
+        return 5
+    if any(w in text for w in ("duplicate", "overcharge", "deadline", "asap")):
+        return 4
+    if any(w in text for w in ("invoice", "access", "permission")):
+        return 3
+    return 2
