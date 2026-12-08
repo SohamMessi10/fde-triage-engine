@@ -33,3 +33,17 @@ def test_reject_adjustment_amount_above_ceiling() -> None:
             reason="Exceeds maximum single-call adjustment ceiling",
         )
     assert "adjustment_amount" in str(exc_info.value)
+
+
+@pytest.mark.parametrize("bad_invoice", ["INV-26-1001", "INVOICE-2026-1001", "INV-2026-12345", ""])
+def test_reject_malformed_invoice_id_regex(bad_invoice: str) -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        AdjustmentDraftInput(
+            idempotency_key="idem-key-0003",
+            tenant_id="ten_acme_01",
+            invoice_id=bad_invoice,
+            adjustment_amount=Decimal("25.00"),
+            currency="USD",
+            reason="Malformed invoice identifier check",
+        )
+    assert "invoice_id" in str(exc_info.value)
