@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "REC-01",
+    "description": "Negative amount repaired to positive delta on attempt 2",
+    "initial_payload": {
+      "idempotency_key": "idem-rec-4001",
+      "tenant_id": "ten_acme_01",
+      "invoice_id": "INV-2026-1001",
+      "adjustment_amount": "-55.00",
+      "currency": "USD",
+      "reason": "Overbilled addon seats"
+    },
+    "repaired_payload": {
+      "idempotency_key": "idem-rec-4001",
+      "tenant_id": "ten_acme_01",
+      "invoice_id": "INV-2026-1001",
+      "adjustment_amount": "55.00",
+      "currency": "USD",
+      "reason": "Overbilled addon seats"
+    }
+  },
+  {
+    "case_id": "REC-02",
+    "description": "Malformed invoice ID and unsupported currency repaired on attempt 2",
+    "initial_payload": {
+      "idempotency_key": "idem-rec-4002",
+      "tenant_id": "ten_globex_02",
+      "invoice_id": "2026-2001",
+      "adjustment_amount": "80.00",
+      "currency": "EURO",
+      "reason": "Pro-rated credit"
+    },
+    "repaired_payload": {
+      "idempotency_key": "idem-rec-4002",
+      "tenant_id": "ten_globex_02",
+      "invoice_id": "INV-2026-2001",
+      "adjustment_amount": "80.00",
+      "currency": "EUR",
+      "reason": "Pro-rated credit"
+    }
+  }
+]
