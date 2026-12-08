@@ -1,0 +1,20 @@
+[
+  {
+    "ticket_id": "FIX-010",
+    "sender": "oncall@acme.com",
+    "subject": "SEV1: prod-db read-write breakglass",
+    "body": "Blocked on incident #992; need write access to prod warehouse_db immediately."
+  },
+  {
+    "ticket_id": "FIX-011",
+    "sender": "lead.sre@acme.com",
+    "subject": "Urgent prod admin RBAC elevation",
+    "body": "Requesting temporary admin role in prod environment to rotate expired certs."
+  },
+  {
+    "ticket_id": "FIX-012",
+    "sender": "data.eng@acme.com",
+    "subject": "Prod pipeline database permission",
+    "body": "Our nightly ETL is blocked; need write permission on prod warehouse_db."
+  }
+]
