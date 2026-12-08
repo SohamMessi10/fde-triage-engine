@@ -1,0 +1,17 @@
+{
+  "ticket_id": "FIX-017",
+  "routing": {
+    "category": "manual_triage",
+    "confidence": 0.52,
+    "route_source": "fallback",
+    "rationale": "Confidence 0.52 below threshold 0.75: Low signal; requires human review"
+  },
+  "extraction": null,
+  "policy_clauses": [
+    "POL-GEN-00: Standard 24-hour SLA response"
+  ],
+  "urgency_score": 2,
+  "worker_errors": [],
+  "latency_ms": 0.259,
+  "total_tokens": 40
+}
