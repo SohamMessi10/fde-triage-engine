@@ -41,3 +41,23 @@ async def test_pipeline_parallel_worker_ordering() -> None:
         TicketCategory.GENERAL_INQUIRY,
     ]
     assert all(r.worker_errors == [] for r in results)
+
+
+@pytest.mark.asyncio
+async def test_pipeline_isolates_partial_worker_failure(monkeypatch: pytest.MonkeyPatch) -> None:
+    async def broken_policy_worker(_ticket: RawTicket) -> list[str]:
+        raise RuntimeError("policy lookup timed out")
+
+    monkeypatch.setattr("src.pipeline.extract_policy_clauses", broken_policy_worker)
+
+    ticket = RawTicket(
+        ticket_id="T-302",
+        sender="fin@acme.com",
+        subject="INV-2026-0077",
+        body="Duplicate charge of $95.00 USD",
+    )
+    result = await process_ticket(ticket, _mock_client())
+
+    assert result.extraction is not None
+    assert result.policy_clauses == []
+    assert result.worker_errors == ["policy_extractor: policy lookup timed out"]
