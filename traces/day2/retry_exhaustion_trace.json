@@ -1,0 +1,6 @@
+{
+  "max_retries": 3,
+  "attempts_executed": 3,
+  "aborted_cleanly": true,
+  "last_diff": "- field 'override_approval': Extra inputs are not permitted (code=extra_forbidden)"
+}
