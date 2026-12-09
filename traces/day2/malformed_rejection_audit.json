@@ -1,0 +1,46 @@
+{
+  "total_malformed": 5,
+  "rejected_count": 5,
+  "cases": [
+    {
+      "fixture": "malformed_tool_bad_invoice_regex.json",
+      "rejected": true,
+      "error_codes": [
+        "string_pattern_mismatch"
+      ],
+      "compact_diff": "- field 'invoice_id': String should match pattern '^INV-\\d{4}-\\d{4}$' (code=string_pattern_mismatch)"
+    },
+    {
+      "fixture": "malformed_tool_extra_forbidden_fields.json",
+      "rejected": true,
+      "error_codes": [
+        "extra_forbidden"
+      ],
+      "compact_diff": "- field 'override_approval': Extra inputs are not permitted (code=extra_forbidden)"
+    },
+    {
+      "fixture": "malformed_tool_missing_idempotency_key.json",
+      "rejected": true,
+      "error_codes": [
+        "missing"
+      ],
+      "compact_diff": "- field 'idempotency_key': Field required (code=missing)"
+    },
+    {
+      "fixture": "malformed_tool_negative_amount.json",
+      "rejected": true,
+      "error_codes": [
+        "greater_than"
+      ],
+      "compact_diff": "- field 'adjustment_amount': Input should be greater than 0.00 (code=greater_than)"
+    },
+    {
+      "fixture": "malformed_tool_wrong_currency_type.json",
+      "rejected": true,
+      "error_codes": [
+        "enum"
+      ],
+      "compact_diff": "- field 'currency': Input should be 'USD', 'EUR' or 'GBP' (code=enum)"
+    }
+  ]
+}
