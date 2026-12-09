@@ -1,0 +1,7 @@
+{
+  "iterations": 1000,
+  "valid_p50_us": 2.25,
+  "valid_p95_us": 2.42,
+  "reject_p50_us": 2.83,
+  "reject_p95_us": 3.0
+}
