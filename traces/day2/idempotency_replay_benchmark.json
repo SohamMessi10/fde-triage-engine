@@ -1,0 +1,7 @@
+{
+  "adjustment_id": "ADJ-DD0B8D15",
+  "replay_iterations": 100,
+  "ledger_writes_committed": 1,
+  "first_write_us": 163.29,
+  "avg_cached_replay_us": 7.1
+}
