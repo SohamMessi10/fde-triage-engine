@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+
 from src.config import Settings, StructuredLLMClient
 from src.models import RawTicket, TicketCategory
 from src.router import classify_ticket, deterministic_prefilter

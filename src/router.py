@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+
 from src.config import StructuredLLMClient
 from src.models import RawTicket, RoutingDecision, TicketCategory
 

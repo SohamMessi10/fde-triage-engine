@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+
 from src.config import StructuredLLMClient
 from src.extractors import (
     extract_access,

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+
 from src.config import Settings, StructuredLLMClient
 from src.extractors import extract_access, extract_billing, extract_general, score_urgency
 from src.models import RawTicket

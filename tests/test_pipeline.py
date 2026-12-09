@@ -4,8 +4,10 @@ import asyncio
 import json
 import subprocess
 import sys
+
 import pytest
 from pydantic import ValidationError
+
 from src.config import Settings, StructuredLLMClient
 from src.models import RawTicket, TicketCategory
 from src.pipeline import process_ticket
