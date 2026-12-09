@@ -77,20 +77,6 @@ async def test_classify_ticket_llm_access() -> None:
 
 
 @pytest.mark.asyncio
-async def test_classify_ticket_llm_access() -> None:
-    ticket = RawTicket(
-        ticket_id="T-104",
-        sender="analyst@acme.com",
-        subject="Analytics onboarding",
-        body="Please grant read permission to the reporting database.",
-    )
-    assert deterministic_prefilter(ticket) is None
-    decision = await classify_ticket(ticket, _mock_client())
-    assert decision.category == TicketCategory.ACCESS_REQUEST
-    assert decision.route_source == "llm"
-
-
-@pytest.mark.asyncio
 async def test_classify_ticket_llm_general() -> None:
     ticket = RawTicket(
         ticket_id="T-105",

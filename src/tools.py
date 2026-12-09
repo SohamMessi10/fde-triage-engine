@@ -108,38 +108,3 @@ def draft_adjustment(raw_args: dict, deps: ToolDependencies) -> AdjustmentDraftO
         response=output,
     )
     return output
-
-
-def draft_adjustment(raw_args: dict, deps: ToolDependencies) -> AdjustmentDraftOutput:
-    parsed = AdjustmentDraftInput.model_validate(raw_args)
-    if cached := check_idempotency(parsed, deps):
-        return cached
-
-    entry = deps.ledger_store.get_entry(parsed.tenant_id, parsed.invoice_id)
-    if entry is None:
-        raise LedgerNotFoundError(
-            f"Cannot draft adjustment: {parsed.invoice_id} missing for {parsed.tenant_id}"
-        )
-
-    limit = Decimal(deps.single_call_auto_limit)
-    status = "pending_approval" if parsed.adjustment_amount > limit else "drafted"
-    digest = hashlib.sha1(parsed.idempotency_key.encode("utf-8")).hexdigest()[:8].upper()
-    adj_id = f"ADJ-{digest}"
-
-    output = AdjustmentDraftOutput(
-        adjustment_id=adj_id,
-        idempotency_key=parsed.idempotency_key,
-        tenant_id=parsed.tenant_id,
-        invoice_id=parsed.invoice_id,
-        adjustment_amount=parsed.adjustment_amount,
-        currency=parsed.currency,
-        status=status,
-        replayed_from_cache=False,
-    )
-    deps.ledger_store.save_adjustment(output)
-    deps.idempotency_store[parsed.idempotency_key] = IdempotencyRecord(
-        idempotency_key=parsed.idempotency_key,
-        payload_fingerprint=_fingerprint_payload(parsed),
-        response=output,
-    )
-    return output
