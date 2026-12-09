@@ -1,0 +1,16 @@
+{
+  "case_id": "REC-02",
+  "description": "Malformed invoice ID and unsupported currency repaired on attempt 2",
+  "attempts_used": 2,
+  "attempt_1_error_diff": "- field 'invoice_id': String should match pattern '^INV-\\d{4}-\\d{4}$' (code=string_pattern_mismatch)\n- field 'currency': Input should be 'USD', 'EUR' or 'GBP' (code=enum)",
+  "final_output": {
+    "adjustment_id": "ADJ-12A63DCF",
+    "idempotency_key": "idem-rec-4002",
+    "tenant_id": "ten_globex_02",
+    "invoice_id": "INV-2026-2001",
+    "adjustment_amount": "80.00",
+    "currency": "EUR",
+    "status": "drafted",
+    "replayed_from_cache": false
+  }
+}
