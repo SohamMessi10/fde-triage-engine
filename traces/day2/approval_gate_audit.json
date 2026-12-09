@@ -1,0 +1,26 @@
+{
+  "single_call_auto_limit": "100.00",
+  "total_requests": 3,
+  "auto_drafted": 2,
+  "pending_approval": 1,
+  "decisions": [
+    {
+      "invoice_id": "INV-2026-1001",
+      "amount": "45.00",
+      "currency": "USD",
+      "status": "drafted"
+    },
+    {
+      "invoice_id": "INV-2026-1002",
+      "amount": "199.00",
+      "currency": "USD",
+      "status": "pending_approval"
+    },
+    {
+      "invoice_id": "INV-2026-2001",
+      "amount": "85.00",
+      "currency": "EUR",
+      "status": "drafted"
+    }
+  ]
+}
